@@ -560,7 +560,7 @@ void PacketTransport::increment_code_() {
 void PacketTransport::loop() {
   if (this->resend_ping_key_)
     this->send_ping_pong_request_();
-  if (this->updated_) {
+  if (this->updated_ && this->is_provider_) {
     this->send_data_(false);
   }
 }
